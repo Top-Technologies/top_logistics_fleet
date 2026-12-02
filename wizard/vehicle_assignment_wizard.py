@@ -36,7 +36,7 @@ class VehicleAssignmentWizard(models.TransientModel):
         'hr.employee',
         string='Primary Driver',
         required=True,
-        domain="['|', ('is_driver', '=', True), ('job_id.name', 'ilike', 'driver')]",
+        domain="[('job_id.name', 'ilike', 'driver')]",
     )
     driver_status_info = fields.Char(string='Driver Status', readonly=True)
     driver_license_info = fields.Char(string='License & Compliance', readonly=True)
@@ -76,6 +76,20 @@ class VehicleAssignmentWizard(models.TransientModel):
 
     @api.onchange('vehicle_id')
     def _onchange_vehicle_id(self):
+        if self.vehicle_id:
+            assigned_driver = getattr(self.vehicle_id, 'driver_employee_id', False)
+            if not assigned_driver and self.vehicle_id.driver_id:
+                assigned_driver = self.env['hr.employee'].search(
+                    [('work_contact_id', '=', self.vehicle_id.driver_id.id)],
+                    limit=1,
+                )
+            if assigned_driver:
+                self.driver_id = assigned_driver
+                self._onchange_driver_id()
+            else:
+                self.driver_id = False
+                self.driver_status_info = False
+                self.driver_license_info = False
         if self.vehicle_id and self.request_id:
             ok, msg = self.vehicle_id.check_availability(
                 self.request_id.required_date, self.request_id.return_date
