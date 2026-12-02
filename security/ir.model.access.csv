@@ -100,3 +100,11 @@ access_top_transport_request_stop_officer,top.transport.request.stop.officer,mod
 access_top_transport_request_stop_manager,top.transport.request.stop.manager,model_top_transport_request_stop,group_fleet_manager,1,1,1,1
 
 
+access_top_transport_request_cargo_user,top.transport.request.cargo.user,model_top_transport_request_cargo,group_transport_request_user,1,1,1,1
+access_top_transport_request_cargo_approver,top.transport.request.cargo.approver,model_top_transport_request_cargo,group_department_approver,1,1,1,0
+access_top_transport_request_cargo_officer,top.transport.request.cargo.officer,model_top_transport_request_cargo,group_fleet_officer,1,1,1,0
+access_top_transport_request_cargo_manager,top.transport.request.cargo.manager,model_top_transport_request_cargo,group_fleet_manager,1,1,1,1
+access_top_transport_request_cargo_gps,top.transport.request.cargo.gps,model_top_transport_request_cargo,group_gps_operator,1,0,0,0
+access_top_transport_request_cargo_finance,top.transport.request.cargo.finance,model_top_transport_request_cargo,group_logistics_finance,1,0,0,0
+access_top_transport_request_cargo_management,top.transport.request.cargo.management,model_top_transport_request_cargo,group_logistics_management,1,0,0,0
+access_top_transport_request_cargo_admin,top.transport.request.cargo.admin,model_top_transport_request_cargo,group_logistics_admin,1,1,1,1
