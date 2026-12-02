@@ -213,35 +213,23 @@
                         </page>
 
                         <page name="cargo_page" string="Cargo" invisible="not cargo_required">
-                            <group name="cargo_details" string="📦 Cargo &amp; Freight Specifications">
-                                <group string="Loading Type &amp; Product">
-                                    <field name="cargo_load_type" widget="radio" options="{'horizontal': true}" readonly="state not in ('draft', 'submitted')"/>
-                                    <field name="cargo_product_id" options="{'no_create_edit': False}" placeholder="Select Loading Type / Product..." readonly="state not in ('draft', 'submitted')"/>
-                                    <field name="cargo_loading_type_desc" placeholder="e.g. Washed Coffee Beans Grade 1, Fertilizer Bags, Grain..." readonly="state not in ('draft', 'submitted')"/>
-                                    <field name="cargo_location_description" placeholder="Location description (e.g. Loading dock, warehouse gate, address, or handling instructions)..." readonly="state not in ('draft', 'submitted')"/>
-                                </group>
-                                <group string="Capacity, Quantity &amp; Tariff">
-                                    <label for="cargo_amount_qty" string="Amount In Quintal"/>
-                                    <div class="o_row">
-                                        <field name="cargo_amount_qty" readonly="state not in ('draft', 'submitted')"/>
-                                        <field name="cargo_uom_id" options="{'no_create': True}" placeholder="UoM..." readonly="state not in ('draft', 'submitted')"/>
-                                    </div>
-                                    <label for="cargo_tariff_unit_price" string="Tariff (Unit Price) / Quintal"/>
-                                    <div class="o_row">
-                                        <field name="cargo_tariff_unit_price" readonly="state not in ('draft', 'submitted')"/>
-                                        <span class="text-muted ms-1 me-1"> per Quintal </span>
-                                        <field name="cargo_uom_id" readonly="1" class="oe_inline"/>
-                                    </div>
-                                    <field name="cargo_currency_id" invisible="1"/>
-                                    <field name="cargo_total_tariff" widget="monetary" readonly="1"/>
-                                    <label for="cargo_load_capacity" string="Load Capacity"/>
-                                    <div class="o_row">
-                                        <field name="cargo_load_capacity" readonly="state not in ('draft', 'submitted')"/>
-                                        <field name="cargo_capacity_uom_id" options="{'no_create': True}" placeholder="Capacity UoM..." readonly="state not in ('draft', 'submitted')"/>
-                                    </div>
-                                    <field name="cargo_description" placeholder="Additional cargo notes, weight, volume, or fragility instructions..." readonly="state not in ('draft', 'submitted')"/>
-                                </group>
-                            </group>
+                            <field name="cargo_line_ids" readonly="state not in ('draft', 'submitted')">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="load_type"/>
+                                    <field name="product_id" options="{'no_create_edit': False}"/>
+                                    <field name="loading_type_desc"/>
+                                    <field name="analytic_distribution" widget="analytic_distribution" optional="show"/>
+                                    <field name="warehouse_ids" widget="many2many_tags" options="{'no_create': True}" optional="show"/>
+                                    <field name="amount_qty" sum="Total Qty"/>
+                                    <field name="uom_id" options="{'no_create': True}"/>
+                                    <field name="tariff_unit_price"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="total_tariff" widget="monetary" sum="Total"/>
+                                    <field name="load_capacity" optional="show"/>
+                                    <field name="description" optional="show"/>
+                                </list>
+                            </field>
                         </page>
 
                         <page name="approver_page" string="Approver">
