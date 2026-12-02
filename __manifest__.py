@@ -36,6 +36,8 @@ Enterprise Logistics & Fleet Operations module covering the full lifecycle:
         'web',
         'product',
         'uom',
+        'analytic',
+        'stock',
         'approvals',
     ],
     'data': [
