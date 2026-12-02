@@ -228,6 +228,11 @@ class TransportRequest(models.Model):
         string='Cargo / Handling Notes',
         help="Additional instructions regarding handling, weight, volume, or fragility.",
     )
+    cargo_line_ids = fields.One2many(
+        'top.transport.request.cargo',
+        'request_id',
+        string='Cargo Lines',
+    )
     priority = fields.Selection(
         [
             ('low', 'Low'),
@@ -1191,5 +1196,106 @@ class TransportRequestApprover(models.Model):
                     'state': 'rejected',
                     'rejection_reason': reason,
                 })
+
+
+class TopTransportRequestCargo(models.Model):
+    _name = 'top.transport.request.cargo'
+    _inherit = ['analytic.mixin']
+    _description = 'Transport Request Cargo Line'
+    _order = 'sequence, id'
+
+    request_id = fields.Many2one(
+        'top.transport.request',
+        string='Transport Request',
+        required=True,
+        ondelete='cascade',
+    )
+    company_id = fields.Many2one(
+        'res.company',
+        string='Company',
+        default=lambda self: self.env.company,
+        required=True,
+    )
+    sequence = fields.Integer(string='Sequence', default=10)
+    load_type = fields.Selection(
+        [
+            ('full', 'Full Load (ሙሉ ጭነት)'),
+            ('empty', 'Empty Load (ባዶ ጭነት)'),
+        ],
+        string='Load Type',
+        default='full',
+        required=True,
+    )
+    product_id = fields.Many2one(
+        'product.product',
+        string='Product',
+        help="Select or search the product / commodity being loaded and transported.",
+    )
+    loading_type_desc = fields.Char(
+        string='Product / Commodity Description',
+        help="Detailed name or description of the product/goods to be loaded.",
+    )
+    warehouse_ids = fields.Many2many(
+        'stock.warehouse',
+        string='Warehouse',
+        help="Select one or more warehouses for this cargo.",
+    )
+    amount_qty = fields.Float(
+        string='Amount In Quintal',
+        digits='Product Unit of Measure',
+        default=0.0,
+        help="Amount or quantity of the cargo in Quintals (ኩንታል - 100 kg).",
+    )
+    uom_id = fields.Many2one(
+        'uom.uom',
+        string='Unit of Measure',
+        default=lambda self: self.env.ref('top_logistics_fleet.uom_quintal', raise_if_not_found=False),
+        help="Unit of measurement for the cargo amount (defaults to Quintal).",
+    )
+    tariff_unit_price = fields.Float(
+        string='Tariff (Unit Price) / Quintal',
+        digits='Product Price',
+        default=0.0,
+        help="Tariff or unit price per Quintal.",
+    )
+    currency_id = fields.Many2one(
+        'res.currency',
+        string='Tariff Currency',
+        related='request_id.cargo_currency_id',
+        store=True,
+    )
+    total_tariff = fields.Monetary(
+        string='Total Tariff Amount',
+        currency_field='currency_id',
+        compute='_compute_total_tariff',
+        store=True,
+        help="Computed total tariff amount (Amount Qty * Tariff Unit Price).",
+    )
+    load_capacity = fields.Char(
+        string='Load Capacity',
+        help="Rated transport or vehicle load capacity with unit of measurement (e.g. 10,000 cm).",
+    )
+    description = fields.Text(
+        string='Cargo / Handling Notes',
+        help="Additional instructions regarding handling, weight, volume, or fragility.",
+    )
+
+    @api.depends('amount_qty', 'tariff_unit_price')
+    def _compute_total_tariff(self):
+        for rec in self:
+            rec.total_tariff = (rec.amount_qty or 0.0) * (rec.tariff_unit_price or 0.0)
+
+    @api.onchange('product_id')
+    def _onchange_product_id(self):
+        if self.product_id:
+            if not self.loading_type_desc:
+                self.loading_type_desc = self.product_id.display_name
+            if self.product_id.uom_id:
+                self.uom_id = self.product_id.uom_id
+            elif not self.uom_id:
+                quintal = self.env.ref('top_logistics_fleet.uom_quintal', raise_if_not_found=False)
+                if quintal:
+                    self.uom_id = quintal
+
 
 
