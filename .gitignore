@@ -3,3 +3,8 @@ __pycache__/
 *.py[cod]
 *$py.class__pycache__/
 *.pyc
+
+# Python compiled files
+__pycache__/
+*.py[cod]
+*$py.class
