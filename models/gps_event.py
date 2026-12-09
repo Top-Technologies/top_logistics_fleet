@@ -27,7 +27,7 @@ class GPSEvent(models.Model):
 
     trip_id = fields.Many2one('top.fleet.trip', string='Trip', ondelete='cascade', index=True)
     vehicle_id = fields.Many2one('fleet.vehicle', string='Vehicle', required=True, index=True)
-    driver_id = fields.Many2one('hr.employee', string='Driver', index=True)
+    driver_id = fields.Many2one('hr.employee', string='Driver', index=True, ondelete='set null')
     geofence_id = fields.Many2one('top.gps.geofence', string='Related Geofence')
     timestamp = fields.Datetime(string='Timestamp', default=fields.Datetime.now, required=True, index=True)
     latitude = fields.Float(string='Latitude', digits=(10, 6))
