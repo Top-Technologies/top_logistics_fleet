@@ -39,6 +39,10 @@
                 <field name="fuel_theft_suspected" widget="boolean_toggle" optional="show" decoration-danger="fuel_theft_suspected"/>
                 <field name="planned_cost" optional="hide" sum="Total Planned Cost"/>
                 <field name="total_trip_cost" optional="show" sum="Total Trip Cost" class="fw-bold"/>
+                <field name="cargo_load_type" string="Cargo Type" optional="show"/>
+                <field name="cargo_product_id" string="Cargo Product" optional="show"/>
+                <field name="cargo_amount_qty" string="Cargo Qty (Qt)" optional="show" sum="Total Cargo (Qt)"/>
+                <field name="cargo_total_tariff" string="Cargo Tariff" optional="show" sum="Total Cargo Tariff"/>
                 <field name="variance_cost" optional="hide" sum="Total Cost Variance" decoration-danger="variance_cost &gt; 0"/>
                 <field name="cost_per_km" optional="hide"/>
                 <field name="gps_status" widget="badge"
@@ -479,6 +483,8 @@
                 <field name="variance_fuel" type="measure"/>
                 <field name="planned_cost" type="measure"/>
                 <field name="total_trip_cost" type="measure"/>
+                <field name="cargo_amount_qty" type="measure"/>
+                <field name="cargo_total_tariff" type="measure"/>
                 <field name="variance_cost" type="measure"/>
                 <field name="cost_per_km" type="measure"/>
             </pivot>
@@ -495,6 +501,8 @@
                 <field name="actual_distance" type="measure"/>
                 <field name="actual_fuel" type="measure"/>
                 <field name="total_trip_cost" type="measure"/>
+                <field name="cargo_amount_qty" type="measure"/>
+                <field name="cargo_total_tariff" type="measure"/>
             </graph>
         </field>
     </record>
