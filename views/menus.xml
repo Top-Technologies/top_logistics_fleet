@@ -136,10 +136,16 @@
               action="action_top_fleet_accident"
               sequence="40"/>
 
-    <!-- 3. Fuel & Costs Header -->
+    <!-- 3. Reporting & Fuel & Costs Header -->
+    <menuitem id="menu_top_logistics_reporting_parent"
+              name="Reporting"
+              parent="menu_top_logistics_root"
+              sequence="80"
+              groups="top_logistics_fleet.group_fleet_officer,top_logistics_fleet.group_fleet_manager,top_logistics_fleet.group_logistics_management,top_logistics_fleet.group_logistics_finance"/>
+
     <menuitem id="menu_top_fleet_fuel_parent"
               name="Fuel &amp; Costs"
-              parent="menu_top_logistics_root"
+              parent="menu_top_logistics_reporting_parent"
               sequence="25"
               groups="top_logistics_fleet.group_fleet_officer,top_logistics_fleet.group_logistics_finance,top_logistics_fleet.group_fleet_manager"/>
 
@@ -212,12 +218,7 @@
               action="action_top_gps_position"
               sequence="40"/>
 
-    <!-- 5.5. Reporting Menu Header -->
-    <menuitem id="menu_top_logistics_reporting_parent"
-              name="Reporting"
-              parent="menu_top_logistics_root"
-              sequence="80"
-              groups="top_logistics_fleet.group_fleet_officer,top_logistics_fleet.group_fleet_manager,top_logistics_fleet.group_logistics_management,top_logistics_fleet.group_logistics_finance"/>
+    <!-- 5.5. Reporting Submenus -->
 
     <menuitem id="menu_top_report_trip_performance"
               name="Trip Planned vs. Actual"
