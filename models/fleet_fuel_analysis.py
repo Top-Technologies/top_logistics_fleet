@@ -12,7 +12,7 @@ class FleetFuelAnalysis(models.Model):
     vehicle_id = fields.Many2one('fleet.vehicle', string='Vehicle', required=True, index=True)
     license_plate = fields.Char(related='vehicle_id.license_plate', string='License Plate', store=True)
     device_id = fields.Many2one('top.gps.device', string='GPS Tracker', index=True)
-    driver_id = fields.Many2one('hr.employee', string='Default Driver')
+    driver_id = fields.Many2one('hr.employee', string='Default Driver', ondelete='set null')
 
     period_type = fields.Selection([
         ('daily', 'Daily Breakdown'),
@@ -157,7 +157,7 @@ class FleetFuelAnalysis(models.Model):
                                 'timestamp': pos.timestamp,
                                 'vehicle_id': vehicle.id,
                                 'device_id': device.id if device else False,
-                                'driver_id': vehicle.driver_id.id if vehicle.driver_id else False,
+                                'driver_id': self.env['hr.employee'].search([('work_contact_id', '=', vehicle.driver_id.id)], limit=1).id if vehicle.driver_id else False,
                                 'initial_fuel': round(prev_fuel, 2),
                                 'final_fuel': round(curr_fuel, 2),
                                 'volume': round(diff, 2),
@@ -185,7 +185,7 @@ class FleetFuelAnalysis(models.Model):
                                 'timestamp': pos.timestamp,
                                 'vehicle_id': vehicle.id,
                                 'device_id': device.id if device else False,
-                                'driver_id': vehicle.driver_id.id if vehicle.driver_id else False,
+                                'driver_id': self.env['hr.employee'].search([('work_contact_id', '=', vehicle.driver_id.id)], limit=1).id if vehicle.driver_id else False,
                                 'initial_fuel': round(prev_fuel, 2),
                                 'final_fuel': round(curr_fuel, 2),
                                 'volume': round(loss, 2),
@@ -280,7 +280,7 @@ class FleetFuelAnalysis(models.Model):
                 'name': period_label,
                 'vehicle_id': vehicle.id,
                 'device_id': device.id if device else False,
-                'driver_id': vehicle.driver_id.id if vehicle.driver_id else False,
+                'driver_id': self.env['hr.employee'].search([('work_contact_id', '=', vehicle.driver_id.id)], limit=1).id if vehicle.driver_id else False,
                 'period_type': period_type,
                 'date': date_from.date(),
                 'date_from': date_from,
